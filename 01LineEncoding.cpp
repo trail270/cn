@@ -1,3 +1,4 @@
+
 #include <iostream>
 #include <vector>
 #include <string>
@@ -25,10 +26,16 @@ void printWave(vector<int> v, string s, int parts = 1) {
 
             if (i > 0 && v[i] != v[i-1] &&
                 level >= min(v[i], v[i-1]) &&
-                level <= max(v[i], v[i-1]))
-                cout << "+";
-            else
+                level <= max(v[i], v[i-1])) {
+
+                if (level == v[i] || level == v[i-1])
+                    cout << "+";
+                else
+                    cout << "|";
+            }
+            else {
                 cout << (v[i] == level ? "-" : " ");
+            }
 
             for (int j = 1; j < width; j++)
                 cout << (v[i] == level ? "-" : " ");
@@ -54,7 +61,7 @@ int main() {
         }
     }
 
-    vector<int> u, p, n, b, m, d;
+    vector<int> u, p, n, b, r, m, d;
 
     int nrzi = -1;
     int ami = 1;
@@ -78,6 +85,9 @@ int main() {
         else {
             b.push_back(0);
         }
+
+        r.push_back(bit == '1' ? 1 : -1);
+        r.push_back(0);
 
         m.push_back(bit == '0' ? 1 : -1);
         m.push_back(bit == '0' ? -1 : 1);
@@ -104,10 +114,13 @@ int main() {
     cout << "\n4. Bipolar AMI:\n";
     printWave(b, s);
 
-    cout << "\n5. Manchester:\n";
+    cout << "\n5. Bipolar RZ (Polar RZ):\n";
+    printWave(r, s, 2);
+
+    cout << "\n6. Manchester:\n";
     printWave(m, s, 2);
 
-    cout << "\n6. Differential Manchester:\n";
+    cout << "\n7. Differential Manchester:\n";
     printWave(d, s, 2);
 
     return 0;
